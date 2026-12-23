@@ -1,168 +1,374 @@
 import { Link } from 'react-router-dom';
-const projectSections = [
-  { slug: 'empowr', title: 'Empowr', subtitle: 'Building people up through tech' },
-  { slug: 'open-portfolio', title: 'Open Portfolio', subtitle: 'This portfolio website' },
-  { slug: 'moneylens', title: 'MoneyLens', subtitle: 'Track, visualize, grow' },
+import { projects } from '../data/projects';
+import headshotImage from '../assets/headshot.jpg';
+import headerLeftImage from '../assets/header_left.png';
+import headerCenterImage from '../assets/header_center.png';
+import headerRightImage from '../assets/header_right.png';
+import openPortfolioImage from '../assets/project_image_openportfolio.png';
+import moneyLensImage from '../assets/project_image_moneylens.png';
+import empowrImage from '../assets/project_image_empowr.png';
+import blizzardLightsImage from '../assets/project_image_blizzardlights.png';
+import siemensLogo from '../assets/siemenssoftware_logo.jpg';
+import fishbowlLogo from '../assets/fishbowl-logo.jpg';
+import piKappaPhiLogo from '../assets/pikappaphi-logo.jpg';
+import ucLogo from '../assets/oasis-certificate-image.jpg';
+import microsoftLogo from '../assets/microsoft-certificate-image.jpg';
+import boxingImage from '../assets/boxing_image.png';
+import scubaImage from '../assets/scuba_image.png';
+import hikingImage from '../assets/hiking_image.png';
+import fraternityImage from '../assets/fraternity_image.png';
+
+// Project images live in src/assets/ — import them above and set `image`.
+const projectGroups = [
+  {
+    heading: 'Software',
+    projects: [
+      { slug: 'open-portfolio', title: 'OpenPortfolio', image: openPortfolioImage },
+      { slug: 'moneylens', title: 'MoneyLens', image: moneyLensImage },
+      { slug: 'empowr', title: 'Empowr', image: empowrImage },
+    ],
+  },
+  {
+    heading: 'Hardware',
+    projects: [
+      { slug: 'ads-b-flight-radar', title: 'Real-Time ADS-B Flight Radar Display', image: null },
+      { slug: 'dmx-stage-lighting', title: 'DMX Stage Lighting Rebuild & Control System', image: blizzardLightsImage },
+    ],
+  },
 ];
 
-const experienceSections = [
-  { slug: 'relevant-work-experience', title: 'Relevant Work Experience', subtitle: "Where I've worked" },
-  { slug: 'leadership-experience', title: 'Leadership Experience', subtitle: 'Roles, teams, impact' },
+// `logo` is optional: import an image from src/assets/ and set it, or leave null for an initials badge.
+// `dates` takes one or more ranges (e.g. separate co-op terms at the same company).
+// `roles` is optional: use it instead of `name` to show promotions within one organization.
+const experienceGroups = [
+  {
+    heading: 'Work Experience',
+    entries: [
+      {
+        name: 'Software Engineer Co-op',
+        organization: 'Siemens Digital Industries Software',
+        location: 'Milford, OH',
+        logo: siemensLogo,
+        dates: [
+          { start: 'May 2026', end: 'Aug 2026' },
+          { start: 'Aug 2025', end: 'Dec 2025' },
+          { start: 'Jan 2025', end: 'May 2025' },
+        ],
+        description: [
+          'Contributed to the Siemens NX CAD software (C/C++) by implementing new features and resolving customer-reported issues.',
+          'Learned and applied Golang to develop internal tools and executables that streamlined workflows for developers and teams.',
+          'Collaborated with the Teamcenter Integration team to enhance customer-facing solutions and assist in debugging efforts across cross-functional teams.',
+        ],
+      },
+      {
+        organization: 'Fishbowl at the Banks',
+        location: 'Cincinnati, OH',
+        logo: fishbowlLogo,
+        dates: [{ start: 'May 2023', end: 'Present' }],
+        // Role progression at the same company, newest first. When `roles` is set,
+        // the card title becomes the organization and these are listed underneath.
+        roles: [
+          { title: 'Manager, Head of Security', start: 'Sep 2024', end: 'Present' },
+          { title: 'Barback, Inventory & Deliveries', start: 'Jun 2024', end: 'Sep 2024' },
+          { title: 'Barback', start: 'Dec 2023', end: 'Jun 2024' },
+          { title: 'Cook', start: 'May 2023', end: 'Dec 2023' },
+        ],
+        description: [
+          'Managed and maintained a weekly inventory exceeding $35,000 in value, ensuring optimal stock levels and cost efficiency.',
+          'Trained and mentored staff in kitchen, bar, and security operations, improving overall team performance and workflow.',
+          'Partnered with cross-functional management teams to enhance bar offerings and operational strategies.',
+        ],
+      },
+    ],
+  },
+  {
+    heading: 'Leadership Experience',
+    entries: [
+      {
+        name: 'President',
+        organization: 'Pi Kappa Phi',
+        location: '',
+        logo: piKappaPhiLogo,
+        dates: [{ start: 'Nov 2025', end: 'Nov 2026' }],
+        description: [
+          'Led and managed a chapter of 80+ members, overseeing executive board operations, strategic planning, and chapter-wide initiatives.',
+          'Served as the primary liaison between the chapter, university administration, alumni advisors, and national headquarters.',
+          'Chaired weekly executive board and chapter meetings, setting agendas and ensuring follow-through on action items.',
+        ],
+      },
+      {
+        name: 'Treasurer',
+        organization: 'Pi Kappa Phi',
+        location: '',
+        logo: piKappaPhiLogo,
+        dates: [{ start: 'Nov 2023', end: 'Nov 2024' }],
+        description: [
+          "Managed the chapter's $140,000+ yearly budget and expenses, ensuring fiscal responsibility and transparency.",
+          'Rebuilt chapter finances by eliminating $30,000 in debt and unpaid dues, increasing reserves from approximately $1,000 to $28,000 and achieving a debt-free financial position by the end of my term.',
+          'Developed strong interpersonal skills by conducting difficult conversations with members to drive accountability and long-term organizational success.',
+        ],
+      },
+    ],
+  },
 ];
 
-const hobbies = [
-  { icon: 'clock', label: 'Boxing' },
-  { icon: 'travel', label: 'Travel' },
-  { icon: 'code', label: 'Side Projects' },
-  { icon: 'lightning', label: 'Electronics & Lighting' },
-  { icon: 'book', label: 'Learning' },
-];
-
-function Icon({ type }) {
-  const props = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.5' };
-
-  const icons = {
-    clock: (
-      <svg {...props}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 3" />
-      </svg>
-    ),
-    travel: (
-      <svg {...props}>
-        <path d="M2 16l7-2 3-7 2 1-2 6 8-2 1 3-8 2 1 5-2 1-2-5-5 2z" />
-      </svg>
-    ),
-    code: (
-      <svg {...props}>
-        <path d="M8 5l-6 7 6 7M16 5l6 7-6 7" />
-      </svg>
-    ),
-    lightning: (
-      <svg {...props}>
-        <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" />
-      </svg>
-    ),
-    book: (
-      <svg {...props}>
-        <path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V4a2 2 0 00-2-2H6.5A2.5 2.5 0 004 4.5v15z" />
-      </svg>
-    ),
-  };
-
-  return <>{icons[type]}</>;
+function initials(name) {
+  return name
+    .split(/\s+/)
+    .filter((word) => /^[A-Za-z]/.test(word))
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join('');
 }
 
-function NavLink({ href, label }) {
-  return <a href={href}>{label}</a>;
+function ExperienceTimeline({ entries }) {
+  return (
+    <ol className="timeline">
+      {entries.map((entry) => (
+        <li key={`${entry.organization}-${entry.name ?? 'roles'}`} className="timeline-item">
+          <div className="timeline-logo">
+            {entry.logo ? (
+              <img src={entry.logo} alt={`${entry.organization} logo`} />
+            ) : (
+              <span aria-hidden="true">{initials(entry.organization)}</span>
+            )}
+          </div>
+          <div className="timeline-content">
+            <div className="timeline-header">
+              {entry.roles ? (
+                <div>
+                  <h4 className="timeline-name">{entry.organization}</h4>
+                  {entry.location && <p className="timeline-org timeline-location">{entry.location}</p>}
+                </div>
+              ) : (
+                <div>
+                  <h4 className="timeline-name">{entry.name}</h4>
+                  <p className="timeline-org">
+                    {entry.organization}
+                    {entry.location && <span className="timeline-location"> &middot; {entry.location}</span>}
+                  </p>
+                </div>
+              )}
+              <ul className="timeline-dates">
+                {entry.dates.map((range) => (
+                  <li key={`${range.start}-${range.end}`} className="timeline-date">
+                    {range.start} &ndash; {range.end}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {entry.roles && (
+              <ol className="timeline-roles">
+                {entry.roles.map((role, index) => (
+                  <li key={`${role.title}-${role.start}`} className={`timeline-role${index === 0 ? ' is-current' : ''}`}>
+                    <span className="timeline-role-title">{role.title}</span>
+                    <span className="timeline-role-dates">
+                      {role.start} &ndash; {role.end}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <ul className="timeline-description">
+              {entry.description.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
 }
+
+// `logo`: image from src/assets/. `issuer`, `date` and `link` (a URL to verify the
+// credential) are optional and only shown when set.
+const certifications = [
+  {
+    name: 'Oasis Rapid Certification by Intel',
+    issuer: 'University of Cincinnati',
+    logo: ucLogo,
+    date: null,
+    link: null,
+    points: [
+      'Experienced hands-on work in a cleanroom facility polishing, doping, using photolithography, and etching silicon wafers.',
+      'Studied material on integrated circuit fabrication, chemical safety protocols, and professional skills needed for the cleanroom.',
+    ],
+  },
+  {
+    name: 'Microsoft Certified: Azure Fundamentals',
+    issuer: 'Microsoft',
+    logo: microsoftLogo,
+    date: null,
+    link: null,
+    points: [
+      'Learned foundational knowledge of cloud concepts, core Azure services, and Azure management.',
+      'Experienced hands-on sandbox modules in cloud storage, virtual machines and desktops, and Azure CLI/PowerShell.',
+    ],
+  },
+];
+
+// PLACEHOLDER DESCRIPTIONS — rewrite these in your own words.
+// `image`: import a wide (landscape) photo from src/assets/ and set it, or leave null.
+const freeTimeItems = [
+  {
+    title: 'Amateur Boxing',
+    image: boxingImage,
+    description:
+      'To keep myself active, I train in boxing and MMA. My first boxing match was in October 2026, and I continue to better my skills.',
+  },
+  {
+    title: 'Scuba Diving',
+    image: scubaImage,
+    description:
+      "I became a certified scuba diver in 2019. I've dived in various locations and love exploring underwater environments. Another way to keep myself active.",
+  },
+  {
+    title: 'Hiking & Camping',
+    image: hikingImage,
+    description:
+      'Since Scouts, I have enjoyed hiking and camping. I\'ve been to multiple national parks and forests across the country trying to hit as many as I can.',
+  },
+  {
+    title: 'Fraternity',
+    image: fraternityImage,
+    description:
+      "Pi Kappa Phi has been a big part of my college experience, from the friendships and brotherhood to the service and events we put on together.",
+  },
+];
+
 
 export default function HomePage() {
+
   return (
     <>
-      <header className="site-header">
-        <nav className="navbar">
-          <a href="#top" className="logo">
-            <span className="logo-mark">LB</span>
-            <span className="logo-text">lukebrogee.com</span>
-          </a>
-
-          <button className="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-            <span />
-            <span />
-            <span />
-          </button>
-
-          <ul className="nav-links" id="navLinks">
-            <li><NavLink href="#about" label="About" /></li>
-            <li><NavLink href="#projects" label="Projects" /></li>
-            <li><NavLink href="#experience" label="Experience" /></li>
-            <li><NavLink href="#free-time" label="Free Time" /></li>
-            <li><NavLink href="#contact" label="Contact" /></li>
-          </ul>
-
-          <a href="#contact" className="btn btn-primary nav-cta">Contact Me</a>
-        </nav>
+      <header id="top" className="hero-banner">
+        {/* Photos stay pinned in place while the name scrolls up over them */}
+        <div className="hero-photos" aria-hidden="true">
+          <img src={headerLeftImage} alt="" className="hero-photo hero-photo-left" />
+          <img src={headerCenterImage} alt="" className="hero-photo hero-photo-center" />
+          <img src={headerRightImage} alt="" className="hero-photo hero-photo-right" />
+        </div>
+        <div className="hero-banner-inner">
+          <h1 className="hero-name">Luke Brogee</h1>
+          <p className="hero-role">Software Developer</p>
+        </div>
       </header>
 
       <main>
-        <section id="top" className="hero" aria-labelledby="hero-heading">
+        <section id="about" className="hero" aria-label="About me">
           <div className="hero-content">
+            <div className="hero-visual">
+              <img src={headshotImage} alt="Luke Brogee portrait" className="hero-headshot" />
+            </div>
+
             <div className="hero-copy">
-              <h1 id="hero-heading">Luke Brogee</h1>
-              <a className="hero-link" href="#top">lukebrogee.com</a>
-              <p className="hero-role">Computer Science Student &bull; Software Developer &bull; Builder</p>
-              <p id="about" className="hero-description">
-                I build thoughtful software that solves real problems. I'm passionate about
-                clean code, intuitive design, and continuous learning.
+              <h2 className="hero-about-heading">About Me</h2>
+              <p className="hero-description">
+                Undergrad Computer Science student at the University of Cincinnati, learning and developing my skills in software development.
               </p>
               <div className="hero-actions">
                 <a href="#projects" className="btn btn-primary">View Projects</a>
-                <a href="#contact" className="btn btn-secondary">Contact Me</a>
               </div>
-            </div>
-
-            <div className="hero-visual">
-              <img src="/headshot.jpg" alt="Luke Brogee portrait" className="hero-headshot" />
             </div>
           </div>
         </section>
 
         <section id="projects" className="section">
           <h2 className="section-heading">Projects</h2>
-          <div className="card-grid">
-            {projectSections.map((project) => (
-              <Link key={project.slug} to={`/projects/${project.slug}`} className="card">
-                <h3 className="card-title">{project.title}</h3>
-                <p className="card-subtitle">{project.subtitle}</p>
-                <span className="card-arrow" aria-hidden="true">&#8594;</span>
-              </Link>
-            ))}
-          </div>
+          {projectGroups.map((group) => (
+            <div key={group.heading} className="project-group">
+              <h3 className="project-group-heading">{group.heading}</h3>
+              <div className="card-grid">
+                {group.projects.map((project) => (
+                  <Link key={project.slug} to={`/projects/${project.slug}`} className="project-card">
+                    {project.image && (
+                      <img src={project.image} alt="" className="project-card-image" loading="lazy" />
+                    )}
+                    <div className="project-card-overlay">
+                      {projects[project.slug]?.year && (
+                        <p className="project-card-year">{projects[project.slug].year}</p>
+                      )}
+                      <h4 className="project-card-title">{project.title}</h4>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
 
         <section id="experience" className="section section-alt">
           <h2 className="section-heading">Experience</h2>
-          <div className="card-grid card-grid-two">
-            {experienceSections.map((item) => (
-              <Link key={item.slug} to={`/projects/${item.slug}`} className="card">
-                <h3 className="card-title">{item.title}</h3>
-                <p className="card-subtitle">{item.subtitle}</p>
-                <span className="card-arrow" aria-hidden="true">&#8594;</span>
-              </Link>
+          <div className="experience-groups">
+            {experienceGroups.map((group) => (
+              <div key={group.heading} className="experience-group">
+                <h3 className="project-group-heading">{group.heading}</h3>
+                <ExperienceTimeline entries={group.entries} />
+              </div>
             ))}
           </div>
         </section>
 
-        <section id="free-time" className="section free-time">
-          <h2 className="section-heading">What I Do In My Free Time</h2>
-          <p className="section-subtext">
-            Outside of work and school, random stuff like rebuilding Blizzard wink lights,
-            staying active, and tinkering on ideas of my own keeps me busy.
-          </p>
-          <ul className="hobby-list">
-            {hobbies.map((hobby) => (
-              <li key={hobby.label} className="hobby-item">
-                <svg className="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <Icon type={hobby.icon} />
-                </svg>
-                <span>{hobby.label}</span>
-              </li>
+        <section id="certifications" className="section">
+          <h2 className="section-heading">Certifications</h2>
+          <div className="cert-grid">
+            {certifications.map((cert) => (
+              <article key={cert.name} className="cert-card">
+                <div className="cert-header">
+                  <img src={cert.logo} alt={`${cert.issuer ?? cert.name} logo`} className="cert-logo" />
+                  <div>
+                    <h3 className="cert-name">{cert.name}</h3>
+                    {(cert.issuer || cert.date) && (
+                      <p className="cert-meta">
+                        {[cert.issuer, cert.date].filter(Boolean).join(' \u00b7 ')}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <ul className="cert-points">
+                  {cert.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                {cert.link && (
+                  <a href={cert.link} className="cert-link" target="_blank" rel="noopener noreferrer">
+                    Verify credential &rarr;
+                  </a>
+                )}
+              </article>
             ))}
-          </ul>
+          </div>
+        </section>
+
+        <section id="free-time" className="section section-alt free-time">
+          <h2 className="section-heading">What I Do In My Free Time</h2>
+          <div className="free-time-list">
+            {freeTimeItems.map((item, index) => (
+              <article
+                key={item.title}
+                className={`free-time-row${index % 2 === 1 ? ' is-reversed' : ''}`}
+              >
+                <div className="free-time-media">
+                  {item.image && <img src={item.image} alt={item.title} loading="lazy" />}
+                </div>
+                <div className="free-time-text">
+                  <h3 className="free-time-title">{item.title}</h3>
+                  <p className="free-time-description">{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
       </main>
 
       <footer id="contact" className="site-footer">
         <p>&copy; 2026 Luke Brogee. All rights reserved.</p>
         <div className="footer-links">
-          <a href="https://github.com" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.98 3.24 9.2 7.73 10.7.56.1.77-.24.77-.54v-2c-3.15.69-3.81-1.35-3.81-1.35-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.68.08-.68 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.53-2.52-.29-5.16-1.26-5.16-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 015.66 0c2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.11c0 .3.21.65.78.54A11.03 11.03 0 0023.02 11.5C23.02 5.24 18.27.5 12 .5z" /></svg>
-          </a>
-          <a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.linkedin.com/in/lukebrogee/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V21h3.38V8.5zM5.25 3a1.95 1.95 0 100 3.9 1.95 1.95 0 000-3.9zM21 21h-3.38v-6.4c0-1.53-.03-3.5-2.13-3.5-2.13 0-2.46 1.66-2.46 3.39V21H9.65V8.5h3.24v1.71h.05c.45-.86 1.56-1.77 3.21-1.77 3.43 0 4.06 2.26 4.06 5.2V21z" /></svg>
           </a>
-          <a href="mailto:hello@lukebrogee.com" aria-label="Email">
+          <a href="mailto:lukebrogee@gmail.com" aria-label="Email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 6l10 7 10-7" /></svg>
           </a>
         </div>

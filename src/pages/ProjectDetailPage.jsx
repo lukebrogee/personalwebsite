@@ -1,47 +1,231 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { projects } from '../data/projects';
 
-const projectContent = {
-  empowr: {
-    title: 'Empowr',
-    description: 'Empowr is a concept project focused on helping people build confidence and skills through accessible technology experiences.',
-  },
-  'open-portfolio': {
-    title: 'Open Portfolio',
-    description: 'This portfolio website is a lightweight, personal showcase for projects, background, and interests built with a clean modern frontend.',
-  },
-  moneylens: {
-    title: 'MoneyLens',
-    description: 'MoneyLens is a financial tracking and insight concept designed to help users understand spending patterns and improve decision-making.',
-  },
-  'relevant-work-experience': {
-    title: 'Relevant Work Experience',
-    description: 'This page highlights the practical experience, technical problem-solving, and collaboration work that shaped my development journey.',
-  },
-  'leadership-experience': {
-    title: 'Leadership Experience',
-    description: 'A look at the leadership roles, team impact, and initiative-driven work that helped me grow as a builder and collaborator.',
-  },
-};
+function ProjectBanner({ project }) {
+  const { logo, background, position = 'right center' } = project.banner ?? {};
+  return (
+    <header className={`project-banner${background ? ' has-image' : ''}`}>
+      {/* Image stays pinned in place while the page scrolls up over it */}
+      {background && (
+        <div
+          className="project-banner-photo"
+          style={{ backgroundImage: `url(${background})`, backgroundPosition: position }}
+          aria-hidden="true"
+        />
+      )}
+      <div className="project-banner-inner">
+        <Link to="/#projects" className="project-back-link">&larr; Back to home</Link>
+        <div className="project-banner-brand">
+          {logo && <img src={logo} alt={`${project.title} logo`} className="project-banner-logo" />}
+          <div>
+            {(project.category || project.year) && (
+              <p className="project-banner-category">
+                {[project.category, project.year].filter(Boolean).join(' \u00b7 ')}
+              </p>
+            )}
+            <h1 className="project-banner-title">{project.title}</h1>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function ProjectOverview({ paragraphs }) {
+  return (
+    <section className="project-section">
+      <h2 className="project-section-heading">Overview</h2>
+      <div className="project-overview">
+        {paragraphs.filter((block) => block?.length).map((block, index) =>
+          Array.isArray(block) ? (
+            <ul key={index} className="project-overview-list">
+              {block.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p key={index}>{block}</p>
+          ),
+        )}
+      </div>
+    </section>
+  );
+}
+
+function StackNode({ node, variant, nodeRef }) {
+  return (
+    <div ref={nodeRef} className={`stack-node is-${variant}`}>
+      {node.logo && <img src={node.logo} alt="" className="stack-box-logo" />}
+      <span className="stack-box-name">{node.name}</span>
+      {node.detail && <span className="stack-box-detail">{node.detail}</span>}
+    </div>
+  );
+}
+
+function StackDiagram({ stack }) {
+  const containerRef = useRef(null);
+  const nodeRefs = useRef(new Map());
+  const [lines, setLines] = useState([]);
+
+  const setNodeRef = (key) => (element) => {
+    if (element) nodeRefs.current.set(key, element);
+    else nodeRefs.current.delete(key);
+  };
+
+  // Measure where each square landed and draw the connecting lines between them.
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    const measure = () => {
+      const origin = container.getBoundingClientRect();
+      const box = (key) => {
+        const element = nodeRefs.current.get(key);
+        if (!element) return null;
+        const rect = element.getBoundingClientRect();
+        return {
+          left: rect.left - origin.left,
+          right: rect.right - origin.left,
+          top: rect.top - origin.top,
+          bottom: rect.bottom - origin.top,
+          centerX: rect.left - origin.left + rect.width / 2,
+          centerY: rect.top - origin.top + rect.height / 2,
+        };
+      };
+
+      // Phones lay the diagram out top to bottom (see the CSS), so the lines turn too.
+      const vertical = getComputedStyle(container).flexDirection === 'column';
+
+      const next = [];
+      stack.forEach((layer, index) => {
+        const main = box(`main-${index}`);
+        if (!main) return;
+
+        // Main path: straight line to the next layer
+        const following = box(`main-${index + 1}`);
+        const followingGroup = box(`group-${index + 1}`);
+        if (following && vertical) {
+          // Down to the top of the next layer's label, so the line doesn't cross it
+          next.push({ x1: main.centerX, y1: main.bottom, x2: following.centerX, y2: followingGroup.top - 6 });
+        } else if (following) {
+          next.push({ x1: main.right, y1: main.centerY, x2: following.left, y2: following.centerY });
+        }
+
+        // Branches: angled lines from the main square to each branch
+        (layer.branches ?? []).forEach((_, branchIndex) => {
+          const branch = box(`branch-${index}-${branchIndex}`);
+          if (branch && vertical) {
+            next.push({ x1: main.right, y1: main.centerY, x2: branch.left, y2: branch.centerY });
+          } else if (branch) {
+            next.push({ x1: main.centerX, y1: main.bottom, x2: branch.centerX, y2: branch.top });
+          }
+        });
+      });
+      setLines(next);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [stack]);
+
+  return (
+    <section className="project-section">
+      <h2 className="project-section-heading">Full Stack</h2>
+      <div className="stack-scroll">
+        <div ref={containerRef} className="stack-tree">
+          <svg className="stack-lines" aria-hidden="true">
+            {lines.map((line) => (
+              <line key={`${line.x1}-${line.y1}-${line.x2}-${line.y2}`} {...line} />
+            ))}
+          </svg>
+          {stack.map((layer, index) => (
+            <div key={`${layer.layer}-${layer.name}`} className="stack-column">
+              <div ref={setNodeRef(`group-${index}`)} className="stack-main">
+                <span className="stack-layer">{layer.layer}</span>
+                <StackNode node={layer} variant="main" nodeRef={setNodeRef(`main-${index}`)} />
+              </div>
+              {layer.branches?.length > 0 && (
+                <div className="stack-branches">
+                  {layer.branches.map((branch, branchIndex) => (
+                    <StackNode
+                      key={`${branch.name}-${branch.detail ?? ''}`}
+                      node={branch}
+                      variant="branch"
+                      nodeRef={setNodeRef(`branch-${index}-${branchIndex}`)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FeatureMedia({ media, title }) {
+  if (!media.length) {
+    return <div className="feature-media-placeholder">Image or video coming soon</div>;
+  }
+
+  return (
+    <div className="feature-media-list">
+      {media.map((item) =>
+        item.type === 'video' ? (
+          <video key={item.src} src={item.src} poster={item.poster} controls playsInline className="feature-media" />
+        ) : (
+          <img
+            key={item.src}
+            src={item.src}
+            alt={item.alt ?? title}
+            loading="lazy"
+            className={`feature-media${item.uncropped ? ' is-uncropped' : ''}`}
+          />
+        ),
+      )}
+    </div>
+  );
+}
+
+function KeyFeatures({ features }) {
+  return (
+    <section className="project-section">
+      <h2 className="project-section-heading">Key Features</h2>
+      <div className="feature-list">
+        {features.map((feature, index) => (
+          <article key={feature.title} className={`feature-row${index % 2 === 1 ? ' is-reversed' : ''}`}>
+            <FeatureMedia media={feature.media ?? []} title={feature.title} />
+            <div className="feature-text">
+              <h3 className="feature-title">{feature.title}</h3>
+              <p className="feature-description">{feature.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const content = projectContent[slug] ?? {
+  const project = projects[slug] ?? {
     title: 'Project',
-    description: 'Details for this project will be added here soon.',
+    overview: ['Details for this project will be added here soon.'],
   };
 
+
   return (
-    <main className="project-page">
-      <div className="project-detail">
-        <Link to="/" className="project-back-link">&larr; Back to home</Link>
-        <h1>{content.title}</h1>
-        <div className="project-body">
-          <p>{content.description}</p>
-          <p>
-            This section is intentionally lightweight for now while the site structure and route setup are being established.
-          </p>
-        </div>
-      </div>
-    </main>
+    <>
+      <ProjectBanner project={project} />
+      <main className="project-page">
+        {project.overview?.some((block) => block?.length) && <ProjectOverview paragraphs={project.overview} />}
+        {project.stack?.length > 0 && <StackDiagram stack={project.stack} />}
+        {project.features?.length > 0 && <KeyFeatures features={project.features} />}
+      </main>
+    </>
   );
 }

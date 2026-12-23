@@ -1,0 +1,237 @@
+// Content for each project detail page, keyed by the slug used in /projects/:slug.
+//
+// Every project has a `year`, shown on its home page card and in its banner.
+//
+// Software project pages render these sections when the data is present:
+//   banner    – { logo, background }: logo image and optional background image
+//               (about 2400 x 600) for the full-width banner. The background stays
+//               pinned while the page scrolls, with a tint toward the bottom behind
+//               the title. Import images from src/assets/; null shows a plain banner.
+//               Optional position: which part of the image stays in view on narrow
+//               screens, as a CSS background-position (default 'right center').
+//   overview  – Array of paragraphs (plain strings) describing the project.
+//               A nested array becomes a bulleted list, e.g. ['Intro:', ['Point one', 'Point two']].
+//   stack     – Array of main layers, drawn left → right as connected squares,
+//               frontend first. Any layer can have `branches`, drawn below it and
+//               connected with angled lines (e.g. the services an API talks to).
+//               Each layer: { layer: 'API', name: 'Golang', detail, logo, branches: [] }
+//                 layer    – small label above the square (e.g. 'Frontend')
+//                 name     – the technology, shown in bold
+//                 detail   – optional small line under the name
+//                 logo     – optional image imported from src/assets/
+//                 branches – optional list of { name, detail, logo }
+//   features  – Array of key features, each { title, description, media: [] }.
+//               media items: { type: 'image', src, alt } or { type: 'video', src, poster }.
+//               Images are shown in a 2:1 frame; add `uncropped: true` to show one at
+//               its full height instead.
+//
+// PLACEHOLDER CONTENT: every software project below uses example text and an example
+// stack. Replace it with the real description, stack, images and features.
+
+import openPortfolioBanner from '../assets/open-portfolio-banner.png';
+import moneyLensBanner from '../assets/MoneyLens-Banner.png';
+import moneyLensFeature1 from '../assets/moneylens-key-feature-1.png';
+import moneyLensFeature2 from '../assets/moneylens-key-feature-2.png';
+import moneyLensFeature3 from '../assets/moneylens-key-feature-3.png';
+import empowrInbox from '../assets/empowr-key-feature-2.png';
+// Copy with a classmate's name blurred (original: empowr-key-feature-1.png).
+import empowrKnowledgeBase from '../assets/empowr-key-feature-1-private.png';
+import empowrBanner from '../assets/empowr-banner.png';
+// Copy with the real phone numbers and emails blurred (original: empowr-key-feature-3.png).
+import empowrContacts from '../assets/empowr-key-feature-3-private.png';
+import openPortfolioFeature1 from '../assets/open-portfolio-key-feature-1.png';
+import openPortfolioFeature2 from '../assets/open-portfolio-key-feature-2.png';
+import openPortfolioFeature3 from '../assets/open-portfolio-key-feature-3.png';
+// Trimmed and padded to 2:1 from open-portfolio-key-feature-4.png (the original is kept).
+import openPortfolioFeature4 from '../assets/open-portfolio-key-feature-4-wide.png';
+
+const openPortfolioStack = [
+  {
+    layer: 'Frontend',
+    name: 'React Native',
+    logo: null,
+    branches: [
+      { name: 'Website', logo: null },
+      { name: 'Mobile App', logo: null },
+    ],
+  },
+  {
+    layer: 'API',
+    name: 'Golang',
+    logo: null,
+    branches: [
+      { name: 'Claude Agent', detail: 'AI Assistant', logo: null },
+      { name: 'Resend', detail: 'Email', logo: null },
+      { name: 'SnapTrade', detail: 'Brokerage Connections', logo: null },
+    ],
+  },
+  { layer: 'Host', name: 'Microsoft Azure', logo: null },
+  { layer: 'Database', name: 'Azure SQL', logo: null },
+];
+
+// DRAFT DESCRIPTIONS — written from the screenshots; rewrite them in your own words.
+const openPortfolioFeatures = [
+  {
+    title: 'Data & Analytics',
+    description:
+      "Users are able to explore a wide range of features to analyze congressional trade data. For example, the candlestick chart shows trades over time against Nvidia. Nvidia is one of the most actively traded stocks by members of Congress and users are able to see who was trading it and when.",
+    media: [{ type: 'image', src: openPortfolioFeature1, alt: 'NVDA price chart with congressional trade markers and a trade details tooltip' }],
+  },
+  {
+    title: 'AI Assistant',
+    description:
+      "A built-in AI chat, powered by a Claude agent, is connected to all of OpenPortfolio's data and tools to assist users with analyzing trades, exploring data, and making sense of insider trading activity.",
+    media: [{ type: 'image', src: openPortfolioFeature2, alt: 'OpenPortfolio AI Chat Room answering a question about a lawmaker’s recent trades' }],
+  },
+  {
+    title: 'Brokerage Connections',
+    description:
+      'Users are able to connect their personal brokerage accounts through a secure portal using SnapTrades API which is connected to all major brokerage platforms. OpenPortfolio uses this data to provide push notifications and alerts about relevant trades and activity happening in congress, insider trading, and in the news.',
+    media: [{ type: 'image', src: openPortfolioFeature3, alt: 'Connected Accounts page showing a linked brokerage through SnapTrade' }],
+  },
+  {
+    title: 'Mobile App',
+    description:
+      'Open Portfolio will also be supported on mobile devices. Currently the app is being tested on Apple\'s TestFlight platform. The provided screenshots are real examples of the app in use where users are able to see congressional data, recent activity in their portfolio accounts, and settings for their personalized accounts.',
+    media: [{ type: 'image', src: openPortfolioFeature4, alt: 'Three OpenPortfolio mobile app screens: Congress home, recent activity, and profile' }],
+  },
+];
+
+  const moneyLensStack = [
+    {
+      layer: 'Frontend', name: 'React Vite', logo: null,},
+    {
+      layer: 'API',
+      name: 'Golang',
+      logo: null,
+      branches: [
+        { name: 'Plaid', detail: 'Bank Account Connection', logo: null },
+      ],
+    },
+    { layer: 'Host', name: 'Microsoft Azure', logo: null },
+    { layer: 'Database', name: 'Azure SQL', logo: null },
+  ];
+
+  const empowrStack = [
+    {
+      layer: 'Frontend', name: 'Razor Pages', logo: null,},
+    {
+      layer: 'Backend',
+      name: '.NET',
+      logo: null,
+    },
+    { layer: 'Host', name: 'Microsoft Azure', logo: null },
+    { layer: 'Database', name: 'Azure SQL', logo: null },
+  ];
+
+// DRAFT DESCRIPTIONS — written from the screenshots; rewrite them in your own words.
+const moneyLensFeatures = [
+  {
+    title: 'Login & Authentication',
+    description:
+      'Since users are uploading sensitive financial data, MoneyLens implements secure login and authentication mechanisms to protect their accounts and personal information. This includes authentication that uses bcrypt password hashing, server-side session records, and AES-GCM-Encrypted session cookies. Authentication is checked on every request to ensure that only authorized users can access their data.',
+    media: [{ type: 'image', src: moneyLensFeature1, alt: 'MoneyLens login page with the "See More. Grow More." tagline' }],
+  },
+  {
+    title: 'Workspace Hubs',
+    description:
+      'Workspace Hubs allows users to custom make their own ecosystems. For example, users can create a Workspace Hub for all accounts from American Express, another for investment accounts. This helps users organize their financial data in a way that makes sense to them.',
+    media: [{ type: 'image', src: moneyLensFeature2, alt: 'Spend Analyzer showing a category pie chart and top-category table for a workspace' }],
+  },
+  {
+    title: 'Unified Transactions',
+    description:
+      'Transactions from every connected account appear in one table, with a tab for each account. Users can filter by date, amount, merchant, and category, choose which columns to show, and sync the latest transactions from Plaid on demand.',
+    media: [{ type: 'image', src: moneyLensFeature3, alt: 'Transactions table with filter options and per-account tabs' }],
+  },
+];
+
+// DRAFT DESCRIPTIONS — written from the screenshots; rewrite them in your own words.
+const empowrFeatures = [
+  {
+    title: 'Team Communication',
+    description:
+      'Managers are able to send out announcements and tasks to their team for employees to view. Employees are also able to communicate back through replies to announcements and tasks. There is also a messaging system for direct communication between team members.',
+    media: [{ type: 'image', src: empowrInbox, alt: 'Empowr Team inbox listing messages with names and dates' }],
+  },
+  {
+    title: 'Knowledge Base',
+    description:
+      'Teams can publish knowledge base articles with tags, embedded videos to demonstrate processes and "how-tos". This is useful for opening and closing tasks, onboarding employees, and providing a central place of reference.',
+    media: [
+      {
+        type: 'image',
+        src: empowrKnowledgeBase,
+        alt: 'Knowledge base article with tags, an embedded video, and a step-by-step explanation',
+        uncropped: true,
+      },
+    ],
+  },
+  {
+    title: 'Employee Contacts',
+    description:
+      'Owners and managers are able to view the contact information of all employees. Managers also have the ability to add, edit, and remove employee contacts as needed. Adding an employee will send a custom email invitation to the new employee to sign up with the team.',
+    media: [{ type: 'image', src: empowrContacts, alt: 'Empowr Team contact list of employees with phone numbers and emails' }],
+  },
+];
+
+export const projects = {
+  'open-portfolio': {
+    title: 'OpenPortfolio',
+    category: 'Software',
+    year: 2026,
+    banner: { logo: null, background: openPortfolioBanner },
+    overview: [
+      'Open Portfolio is a financial and insider trading tool to help users make more informed choices about their investments. Though the data is public through the House and Senate pages and SEC filings, it can be difficult for users to gain meaning from it.',
+      'Users have the ability to get personalized news about stock movements and insider trades, connect their brokerage account to get a more personalized experience, interact with analysis tools including backtesters against congressman, charts showing trends over time, and an AI assistant for insights.'
+    ],
+    stack: openPortfolioStack,
+    features: openPortfolioFeatures,
+  },
+  moneylens: {
+    title: 'MoneyLens',
+    category: 'Software',
+    year: 2025,
+    banner: { logo: null, background: moneyLensBanner, position: 'center' },
+    overview: [
+      'This project is designed to bypass applications that charge $10-$30 a month to organize and display bank data. By using Plaid I can pay small fees, around 30 cents per api call, to gather data from all of my bank accounts, credit cards, and investment portfolios.',
+      'The plan is to only call Plaids api once a month, which will make a theoretical monthly cost of 30 cents, to gather uniform data. This will let me create a program that only needs to read data in one way instead of having to convert the way banks organize their own data and account for all of the different ways data would need to be read through the program.',
+      'The project is planned to include the following features:',
+      [
+        'Transaction list – Show transactions from all accounts in a uniformed table',
+        'Spend analyzer by category – Organize transactions by category in a pie chart',
+        'Subscription tracker – List all subscriptions that are being tracked and present costs of each and total of all subscriptions',
+        'Investment watcher – Display a chart of the trajectory of all investment accounts and each individual account',
+        'Spending habits by account – Display the amount spent by each account/credit card',
+      ],
+    ],
+    stack: moneyLensStack,
+    features: moneyLensFeatures,
+  },
+  empowr: {
+    title: 'Empowr',
+    category: 'Software',
+    year: 2024,
+    banner: { logo: null, background: empowrBanner, position: 'center' },
+    overview: [
+      'Empowr focuses on employer needs that consists of a knowledge base system for employees, scheduling, and a messaging system to communicate between employees, managers, and owners.',
+      'Empowr is aimed to simplify business needs by compacting all management tools into one application. This will help by not having to move company and employee data on multiple software applications, but instead letting the company pick and choose the software they need from Empowr.',
+    ],
+    stack: empowrStack,
+    features: empowrFeatures,
+  },
+
+  // Hardware pages haven't been designed yet; they show the title and description only.
+  'ads-b-flight-radar': {
+    title: 'Real-Time ADS-B Flight Radar Display',
+    category: 'Hardware',
+    year: 2026,
+    overview: ['Details for this project will be added here soon.'],
+  },
+  'dmx-stage-lighting': {
+    title: 'DMX Stage Lighting Rebuild & Control System',
+    category: 'Hardware',
+    year: 2026,
+    overview: ['Details for this project will be added here soon.'],
+  },
+};
