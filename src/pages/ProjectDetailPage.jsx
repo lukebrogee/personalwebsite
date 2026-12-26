@@ -167,9 +167,38 @@ function StackDiagram({ stack }) {
   );
 }
 
-function FeatureMedia({ media, title }) {
+// Photos side by side at one shared height, uncropped: each photo's width is
+// proportional to its shape, measured once it loads.
+function MediaRow({ media, title }) {
+  const [ratios, setRatios] = useState({});
+
+  return (
+    <div className="feature-media-row">
+      {media.map((item) => (
+        <img
+          key={item.src}
+          src={item.src}
+          alt={item.alt ?? title}
+          loading="lazy"
+          className="feature-media is-uncropped"
+          style={{ flex: `${ratios[item.src] ?? 1} 1 0` }}
+          onLoad={(event) => {
+            const { naturalWidth, naturalHeight } = event.currentTarget;
+            setRatios((current) => ({ ...current, [item.src]: naturalWidth / naturalHeight }));
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function FeatureMedia({ media, title, layout }) {
   if (!media.length) {
     return <div className="feature-media-placeholder">Image or video coming soon</div>;
+  }
+
+  if (layout === 'row' && media.every((item) => item.type !== 'video')) {
+    return <MediaRow media={media} title={title} />;
   }
 
   return (
@@ -198,7 +227,7 @@ function KeyFeatures({ features }) {
       <div className="feature-list">
         {features.map((feature, index) => (
           <article key={feature.title} className={`feature-row${index % 2 === 1 ? ' is-reversed' : ''}`}>
-            <FeatureMedia media={feature.media ?? []} title={feature.title} />
+            <FeatureMedia media={feature.media ?? []} title={feature.title} layout={feature.mediaLayout} />
             <div className="feature-text">
               <h3 className="feature-title">{feature.title}</h3>
               <p className="feature-description">{feature.description}</p>

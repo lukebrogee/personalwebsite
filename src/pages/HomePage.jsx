@@ -8,6 +8,8 @@ import openPortfolioImage from '../assets/project_image_openportfolio.png';
 import moneyLensImage from '../assets/project_image_moneylens.png';
 import empowrImage from '../assets/project_image_empowr.png';
 import blizzardLightsImage from '../assets/project_image_blizzardlights.png';
+// JPG converted from project_image_flight_radar.HEIC (browsers other than Safari can't show HEIC).
+import flightRadarImage from '../assets/project_image_flight_radar.jpg';
 import siemensLogo from '../assets/siemenssoftware_logo.jpg';
 import fishbowlLogo from '../assets/fishbowl-logo.jpg';
 import piKappaPhiLogo from '../assets/pikappaphi-logo.jpg';
@@ -31,7 +33,7 @@ const projectGroups = [
   {
     heading: 'Hardware',
     projects: [
-      { slug: 'ads-b-flight-radar', title: 'Real-Time ADS-B Flight Radar Display', image: null },
+      { slug: 'ads-b-flight-radar', title: 'Real-Time ADS\u2011B Flight Radar Display', image: flightRadarImage },
       { slug: 'dmx-stage-lighting', title: 'DMX Stage Lighting Rebuild & Control System', image: blizzardLightsImage },
     ],
   },

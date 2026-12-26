@@ -24,6 +24,8 @@
 //               media items: { type: 'image', src, alt } or { type: 'video', src, poster }.
 //               Images are shown in a 2:1 frame; add `uncropped: true` to show one at
 //               its full height instead.
+//               Add `mediaLayout: 'row'` to a feature to show its photos side by side
+//               at one shared height, uncropped (good for pairs of phone photos).
 //
 // PLACEHOLDER CONTENT: every software project below uses example text and an example
 // stack. Replace it with the real description, stack, images and features.
@@ -37,6 +39,13 @@ import empowrInbox from '../assets/empowr-key-feature-2.png';
 // Copy with a classmate's name blurred (original: empowr-key-feature-1.png).
 import empowrKnowledgeBase from '../assets/empowr-key-feature-1-private.png';
 import empowrBanner from '../assets/empowr-banner.png';
+// Flight radar photos: JPGs converted from the iPhone HEIC originals.
+import flightRadarBack from '../assets/flight-radar-key-feature-1a.jpg';
+import flightRadarBoard from '../assets/flight-radar-key-feature-1b.jpg';
+import flightRadarDarkMap from '../assets/flight-radar-key-feature-2a.jpg';
+import flightRadarLightMap from '../assets/flight-radar-key-feature-2b.jpg';
+import flightRadarWifi from '../assets/flight-radar-key-feature-3.jpg';
+import flightRadarBanner from '../assets/flight-radar-banner.png';
 // Copy with the real phone numbers and emails blurred (original: empowr-key-feature-3.png).
 import empowrContacts from '../assets/empowr-key-feature-3-private.png';
 import openPortfolioFeature1 from '../assets/open-portfolio-key-feature-1.png';
@@ -175,6 +184,36 @@ const empowrFeatures = [
   },
 ];
 
+// DRAFT DESCRIPTIONS — written from the photos; rewrite them in your own words.
+const flightRadarFeatures = [
+  {
+    title: 'The Hardware',
+    description:
+      'By using a Raspberry Pi 3 mounted to a 7 inch touchscreen display, the project creates a compact flight radar that only needs wifi connection to get started out of the box.',
+    mediaLayout: 'row',
+    media: [
+      { type: 'image', src: flightRadarBack, alt: 'Back of the display with the Raspberry Pi mounted on it' },
+      { type: 'image', src: flightRadarBoard, alt: 'Top-down view of the Raspberry Pi attached to the 7-inch DSI display board' },
+    ],
+  },
+  {
+    title: 'Live Flight Map',
+    description:
+      "As displayed, the flight radar shows live aircraft overhead on a map. Each aircraft shows flight code, altitude, and speed. The display is able to be switched from light and dark mode as needed.",
+    mediaLayout: 'row',
+    media: [
+      { type: 'image', src: flightRadarDarkMap, alt: 'Flight radar display showing live aircraft on a dark map' },
+      { type: 'image', src: flightRadarLightMap, alt: 'Flight radar display showing live aircraft on a light map' },
+    ],
+  },
+  {
+    title: 'On-Device Wi-Fi Setup',
+    description:
+      'Usually for Raspberry Pi devices, internet connection needs to be setup manually through configuration files. This project simplifies the process by allowing users to select and connect to a wifi network directly from the touchscreen display.',
+    media: [{ type: 'image', src: flightRadarWifi, alt: 'Touchscreen Wi-Fi network picker on the flight radar display', uncropped: true }],
+  },
+];
+
 export const projects = {
   'open-portfolio': {
     title: 'OpenPortfolio',
@@ -221,12 +260,14 @@ export const projects = {
     features: empowrFeatures,
   },
 
-  // Hardware pages haven't been designed yet; they show the title and description only.
+  // Hardware pages use the same sections; anything left out is simply not shown.
   'ads-b-flight-radar': {
-    title: 'Real-Time ADS-B Flight Radar Display',
+    title: 'Real-Time ADS\u2011B Flight Radar Display',
     category: 'Hardware',
     year: 2026,
-    overview: ['Details for this project will be added here soon.'],
+    banner: { logo: null, background: flightRadarBanner, position: 'center' },
+    overview: ['Built as a gift for a family member, this project displays ADS-B flight data from adsb.lol independent receivers pulling every 90 seconds. Adsb.lol formats the raw flight data into a readable format for the display. The algorithm is designed to predict flight paths in between updates. The display is locked on Lima, OH and displays a map of the surrounding airspace.'],
+    features: flightRadarFeatures,
   },
   'dmx-stage-lighting': {
     title: 'DMX Stage Lighting Rebuild & Control System',
