@@ -20,6 +20,8 @@
 //                 detail   – optional small line under the name
 //                 logo     – optional image imported from src/assets/
 //                 branches – optional list of { name, detail, logo }
+//   liveView  – { url, title, description }: embeds a running app in a frame on the page,
+//               with an "offline" message if nothing answers at that address.
 //   features  – Array of key features, each { title, description, media: [] }.
 //               media items: { type: 'image', src, alt } or { type: 'video', src, poster }.
 //               Images are shown in a 2:1 frame; add `uncropped: true` to show one at
@@ -262,6 +264,11 @@ export const projects = {
 
   // Hardware pages use the same sections; anything left out is simply not shown.
   'ads-b-flight-radar': {
+    liveView: {
+      url: 'https://faatrackersimulator-902000968704.us-central1.run.app/',
+      title: 'Live Radar',
+      description: 'The radar running live. Drag and zoom the map to explore the airspace around Lima, OH.',
+    },
     title: 'Real-Time ADS\u2011B Flight Radar Display',
     category: 'Hardware',
     year: 2026,

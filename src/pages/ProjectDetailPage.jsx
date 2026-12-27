@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { projects } from '../data/projects';
 
@@ -239,6 +239,57 @@ function KeyFeatures({ features }) {
   );
 }
 
+function LiveView({ live }) {
+  // 'checking' | 'online' | 'offline'. An iframe can't report whether its page
+  // loaded, so ping the address first: a no-cors fetch succeeds if anything answers.
+  const [status, setStatus] = useState('checking');
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    setStatus('checking');
+    fetch(live.url, { mode: 'no-cors', cache: 'no-store' })
+      .then(() => !cancelled && setStatus('online'))
+      .catch(() => !cancelled && setStatus('offline'));
+    return () => {
+      cancelled = true;
+    };
+  }, [live.url, attempt]);
+
+  return (
+    <section className="project-section">
+      <div className="live-view-header">
+        <h2 className="project-section-heading">{live.title ?? 'Live View'}</h2>
+        {status === 'online' && (
+          <a className="live-view-open" href={live.url} target="_blank" rel="noreferrer">
+            Open full screen ↗
+          </a>
+        )}
+      </div>
+      {live.description && <p className="live-view-description">{live.description}</p>}
+      <div className="live-view-frame">
+        {status === 'online' && (
+          <iframe src={live.url} title={live.title ?? 'Live view'} loading="lazy" />
+        )}
+        {status !== 'online' && (
+          <div className="live-view-offline">
+            {status === 'checking' ? (
+              <p>Connecting…</p>
+            ) : (
+              <>
+                <p className="live-view-offline-title">The live view is offline right now.</p>
+                <button type="button" className="live-view-retry" onClick={() => setAttempt((n) => n + 1)}>
+                  Try again
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function ProjectDetailPage() {
   const { slug } = useParams();
   const project = projects[slug] ?? {
@@ -252,6 +303,7 @@ export default function ProjectDetailPage() {
       <ProjectBanner project={project} />
       <main className="project-page">
         {project.overview?.some((block) => block?.length) && <ProjectOverview paragraphs={project.overview} />}
+        {project.liveView?.url && <LiveView live={project.liveView} />}
         {project.stack?.length > 0 && <StackDiagram stack={project.stack} />}
         {project.features?.length > 0 && <KeyFeatures features={project.features} />}
       </main>
