@@ -169,6 +169,45 @@ function StackDiagram({ stack }) {
 
 // Photos side by side at one shared height, uncropped: each photo's width is
 // proportional to its shape, measured once it loads.
+// A video that plays like a moving photo: always muted, looping, with no controls,
+// so it can't be paused or unmuted.
+function AmbientVideo({ item, style }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return undefined;
+    // React doesn't reliably set the muted attribute, and browsers only autoplay muted video
+    video.muted = true;
+    const resume = () => {
+      video.play().catch(() => {});
+    };
+    resume();
+    // Some browsers pause background video to save power; start it again
+    video.addEventListener('pause', resume);
+    return () => video.removeEventListener('pause', resume);
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={item.src}
+      poster={item.poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      disablePictureInPicture
+      disableRemotePlayback
+      aria-label={item.alt}
+      className="feature-media is-ambient"
+      style={{ ...(item.aspectRatio ? { aspectRatio: item.aspectRatio } : {}), ...style }}
+      onContextMenu={(event) => event.preventDefault()}
+    />
+  );
+}
+
 function MediaRow({ media, title }) {
   const [ratios, setRatios] = useState({});
 
@@ -201,11 +240,44 @@ function FeatureMedia({ media, title, layout }) {
     return <MediaRow media={media} title={title} />;
   }
 
+  if (layout === 'row' && media.every((item) => item.type === 'video' && item.ambient)) {
+    return (
+      <div className="feature-media-row">
+        {media.map((item) => (
+          <AmbientVideo key={item.src} item={item} style={{ flex: '1 1 0', minWidth: 0 }} />
+        ))}
+      </div>
+    );
+  }
+
+  if (layout === 'grid' && media.every((item) => item.type !== 'video')) {
+    return (
+      <div className="feature-media-grid">
+        {media.map((item) => (
+          <img key={item.src} src={item.src} alt={item.alt ?? title} loading="lazy" className="feature-media" />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="feature-media-list">
       {media.map((item) =>
-        item.type === 'video' ? (
-          <video key={item.src} src={item.src} poster={item.poster} controls playsInline className="feature-media" />
+        item.type === 'video' && item.ambient ? (
+          <AmbientVideo key={item.src} item={item} />
+        ) : item.type === 'video' ? (
+          <video
+            key={item.src}
+            // #t=0.1 makes mobile Safari show the first frame instead of a black box
+            src={item.poster ? item.src : `${item.src}#t=0.1`}
+            poster={item.poster}
+            controls
+            playsInline
+            preload="metadata"
+            className="feature-media"
+            // Reserve the video's frame before it loads, so the layout doesn't jump
+            style={item.aspectRatio ? { aspectRatio: item.aspectRatio, height: 'min(600px, 80vh)' } : undefined}
+          />
         ) : (
           <img
             key={item.src}
@@ -214,6 +286,30 @@ function FeatureMedia({ media, title, layout }) {
             loading="lazy"
             className={`feature-media${item.uncropped ? ' is-uncropped' : ''}`}
           />
+        ),
+      )}
+    </div>
+  );
+}
+
+// A description is one string, or a list like the overview: strings become
+// paragraphs and a nested list becomes bullet points.
+function FeatureDescription({ description }) {
+  if (!Array.isArray(description)) {
+    return <p className="feature-description">{description}</p>;
+  }
+
+  return (
+    <div className="feature-description">
+      {description.map((block, index) =>
+        Array.isArray(block) ? (
+          <ul key={index} className="feature-description-list">
+            {block.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={index}>{block}</p>
         ),
       )}
     </div>
@@ -230,7 +326,7 @@ function KeyFeatures({ features }) {
             <FeatureMedia media={feature.media ?? []} title={feature.title} layout={feature.mediaLayout} />
             <div className="feature-text">
               <h3 className="feature-title">{feature.title}</h3>
-              <p className="feature-description">{feature.description}</p>
+              <FeatureDescription description={feature.description} />
             </div>
           </article>
         ))}
@@ -266,7 +362,12 @@ function LiveView({ live }) {
           </a>
         )}
       </div>
-      {live.description && <p className="live-view-description">{live.description}</p>}
+      {(live.description || live.note) && (
+        <div className="live-view-description">
+          {live.description && <p>{live.description}</p>}
+          {live.note && <p className="live-view-note">{live.note}</p>}
+        </div>
+      )}
       <div className="live-view-frame">
         {status === 'online' && (
           <iframe src={live.url} title={live.title ?? 'Live view'} loading="lazy" />

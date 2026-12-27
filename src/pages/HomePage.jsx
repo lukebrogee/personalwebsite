@@ -287,6 +287,9 @@ export default function HomePage() {
                     {project.image && (
                       <img src={project.image} alt="" className="project-card-image" loading="lazy" />
                     )}
+                    <span className="project-card-cta" aria-hidden="true">
+                      View project <span className="project-card-cta-arrow">→</span>
+                    </span>
                     <div className="project-card-overlay">
                       {projects[project.slug]?.year && (
                         <p className="project-card-year">{projects[project.slug].year}</p>

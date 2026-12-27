@@ -20,14 +20,21 @@
 //                 detail   – optional small line under the name
 //                 logo     – optional image imported from src/assets/
 //                 branches – optional list of { name, detail, logo }
-//   liveView  – { url, title, description }: embeds a running app in a frame on the page,
+//   liveView  – { url, title, description, note }: embeds a running app in a frame on the page,
 //               with an "offline" message if nothing answers at that address.
 //   features  – Array of key features, each { title, description, media: [] }.
-//               media items: { type: 'image', src, alt } or { type: 'video', src, poster }.
+//               description: one string, or a list like overview (paragraphs and nested bullet lists).
+//               media items: { type: 'image', src, alt } or { type: 'video', src, poster, aspectRatio }
+//               (aspectRatio like '9 / 16' reserves a video's frame before it loads).
+//               Add `ambient: true` to a video to make it play like a moving photo:
+//               always muted and looping, with no controls. With `mediaLayout: 'row'`,
+//               ambient videos sit side by side.
 //               Images are shown in a 2:1 frame; add `uncropped: true` to show one at
 //               its full height instead.
 //               Add `mediaLayout: 'row'` to a feature to show its photos side by side
 //               at one shared height, uncropped (good for pairs of phone photos).
+//               Add `mediaLayout: 'grid'` for a two-column grid of photos in 3:4 frames
+//               (good for four phone photos).
 //
 // PLACEHOLDER CONTENT: every software project below uses example text and an example
 // stack. Replace it with the real description, stack, images and features.
@@ -48,6 +55,18 @@ import flightRadarDarkMap from '../assets/flight-radar-key-feature-2a.jpg';
 import flightRadarLightMap from '../assets/flight-radar-key-feature-2b.jpg';
 import flightRadarWifi from '../assets/flight-radar-key-feature-3.jpg';
 import flightRadarBanner from '../assets/flight-radar-banner.png';
+// DMX photos: web-sized copies (originals, including the HEIC and MOV files, are kept alongside)
+import dmxBanner from '../assets/dmx-stage-banner.jpg';
+import dmxGear1 from '../assets/dmx-stage-key-feature-1a-web.jpg';
+import dmxGear2 from '../assets/dmx-stage-key-feature-1b-web.jpg';
+import dmxGear3 from '../assets/dmx-stage-key-feature-1c-web.jpg';
+import dmxGear4 from '../assets/dmx-stage-key-feature-1d-web.jpg';
+import dmxRepair1 from '../assets/dmx-stage-key-feature-2a-web.jpg';
+import dmxRepair2 from '../assets/dmx-stage-key-feature-2b-web.jpg';
+import dmxRepair3 from '../assets/dmx-stage-key-feature-2c-web.jpg';
+import dmxRepair4 from '../assets/dmx-stage-key-feature-2d-web.jpg';
+import dmxShowVideo1 from '../assets/dmx-stage-key-feature-3a-web.mp4';
+import dmxShowVideo2 from '../assets/dmx-stage-key-feature-3b-web.mp4';
 // Copy with the real phone numbers and emails blurred (original: empowr-key-feature-3.png).
 import empowrContacts from '../assets/empowr-key-feature-3-private.png';
 import openPortfolioFeature1 from '../assets/open-portfolio-key-feature-1.png';
@@ -216,6 +235,52 @@ const flightRadarFeatures = [
   },
 ];
 
+const dmxFeatures = [
+  // DRAFT descriptions written from the photos: rewrite them in your own words.
+  {
+    title: 'The Equipment',
+    description:
+      'The rig started as a collection of used stage lighting: 5 Blizzard Wink Moving Heads, 2 static LED lights, 4 strobe lights, and a mydmx 3 lighting controller.',
+    mediaLayout: 'grid',
+    media: [
+      { type: 'image', src: dmxGear1, alt: 'Five small moving-head lights on a garage floor' },
+      { type: 'image', src: dmxGear2, alt: 'LED par can light in a cardboard box' },
+      { type: 'image', src: dmxGear3, alt: 'LED panel lights and cables laid out on the floor' },
+      { type: 'image', src: dmxGear4, alt: 'USB-to-DMX interface held in a hand' },
+    ],
+  },
+  {
+    title: 'Rebuilding the Moving Heads',
+    description:
+      ['All fixtures needed repair, but by using one of the moving heads as a donor, I was able to fix most of the problems on the other lights.',
+      'Fixes include:',
+      [
+        'Buying new pan/tilt stepper motors (Cost under $40 in total)',
+        'Reseating and recalibrating the timing belts',
+        'Replacing burnt SMD LED chips to the LED PCB (Free by using cheap light used for scraps)',
+        'Rewiring the LED ring and motor cables to internal wire harnesses',
+        'Recalibrating the settings and movement (Home Position Calibration / DMX Addressing & Limit Recalibration)',
+      ]],
+    mediaLayout: 'grid',
+    media: [
+      { type: 'image', src: dmxRepair1, alt: 'Moving head with its cover removed and its control board exposed' },
+      { type: 'image', src: dmxRepair2, alt: 'Inside of a moving head showing the tilt gear and belt' },
+      { type: 'image', src: dmxRepair3, alt: 'Moving head opened up with wiring and the LED board removed' },
+      { type: 'image', src: dmxRepair4, alt: 'Circuit board from the moving head held in a hand' },
+    ],
+  },
+  {
+    title: 'The Lights in Action',
+    description:
+      'With the fixtures repaired and addressed, the lights are now able to be ran in a full lighting setup. I use mydmx 3.0 to program all the lights together for synchronized effects.',
+    mediaLayout: 'row',
+    media: [
+      { type: 'video', src: dmxShowVideo1, aspectRatio: '9 / 16', ambient: true, alt: 'Repaired moving head light on a table' },
+      { type: 'video', src: dmxShowVideo2, aspectRatio: '9 / 16', ambient: true, alt: 'Moving head lights running a lighting effect' },
+    ],
+  },
+];
+
 export const projects = {
   'open-portfolio': {
     title: 'OpenPortfolio',
@@ -268,18 +333,24 @@ export const projects = {
       url: 'https://faatrackersimulator-902000968704.us-central1.run.app/',
       title: 'Live Radar',
       description: 'The radar running live. Drag and zoom the map to explore the airspace around Lima, OH.',
+      // Shown smaller and in italics on its own line under the description
+      note: '(Hosted on Google Cloud Run, to keep costs down, the map updates every 180 seconds when triggered. Wifi settings disabled when running on server)',
     },
     title: 'Real-Time ADS\u2011B Flight Radar Display',
     category: 'Hardware',
     year: 2026,
     banner: { logo: null, background: flightRadarBanner, position: 'center' },
-    overview: ['Built as a gift for a family member, this project displays ADS-B flight data from adsb.lol independent receivers pulling every 90 seconds. Adsb.lol formats the raw flight data into a readable format for the display. The algorithm is designed to predict flight paths in between updates. The display is locked on Lima, OH and displays a map of the surrounding airspace.'],
+    overview: ['This project displays ADS-B flight data from adsb.lol independent receivers pulling every 90 seconds. Adsb.lol formats the raw flight data into a readable format for the display. The algorithm is designed to predict flight paths in between updates. The display is locked on Lima, OH and displays a map of the surrounding airspace.'],
     features: flightRadarFeatures,
   },
   'dmx-stage-lighting': {
     title: 'DMX Stage Lighting Rebuild & Control System',
     category: 'Hardware',
     year: 2026,
-    overview: ['Details for this project will be added here soon.'],
+    banner: { logo: null, background: dmxBanner, position: 'center' },
+    overview: ['The bar I work at had multiple dmx lights that were in storage for parts such as the Blizzard Wink moving heads. The light technician team deamed these lights unusable, so I decided to take them to get them working again. This involved completely disassembling the lights, repairing or replacing faulty components, and reassembling them to full functionality.',
+      'In total, I was able to restore 4 of the moving head lights valued at $800 each new.',
+    ],
+    features: dmxFeatures,
   },
 };
