@@ -404,6 +404,13 @@ export default function ProjectDetailPage() {
       <ProjectBanner project={project} />
       <main className="project-page">
         {project.overview?.some((block) => block?.length) && <ProjectOverview paragraphs={project.overview} />}
+        {project.website && (
+          <div className="project-website">
+            <a className="btn btn-primary" href={project.website} target="_blank" rel="noreferrer">
+              Visit {new URL(project.website).hostname} ↗
+            </a>
+          </div>
+        )}
         {project.liveView?.url && <LiveView live={project.liveView} />}
         {project.stack?.length > 0 && <StackDiagram stack={project.stack} />}
         {project.features?.length > 0 && <KeyFeatures features={project.features} />}

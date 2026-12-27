@@ -1105,6 +1105,11 @@ video.feature-media.is-ambient {
   margin-top: 6px;
 }
 
+/* "Visit …" button for a project's live site, under the overview */
+.project-website {
+  padding-top: 40px;
+}
+
 /* Live view: a running app embedded in a frame */
 .live-view-header {
   display: flex;

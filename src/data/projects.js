@@ -20,6 +20,7 @@
 //                 detail   – optional small line under the name
 //                 logo     – optional image imported from src/assets/
 //                 branches – optional list of { name, detail, logo }
+//   website   – optional URL; shows a "Visit …" button after the overview.
 //   liveView  – { url, title, description, note }: embeds a running app in a frame on the page,
 //               with an "offline" message if nothing answers at that address.
 //   features  – Array of key features, each { title, description, media: [] }.
@@ -287,6 +288,7 @@ export const projects = {
     category: 'Software',
     year: 2026,
     banner: { logo: null, background: openPortfolioBanner },
+    website: 'https://www.openportfolioonline.com/',
     overview: [
       'Open Portfolio is a financial and insider trading tool to help users make more informed choices about their investments. Though the data is public through the House and Senate pages and SEC filings, it can be difficult for users to gain meaning from it.',
       'Users have the ability to get personalized news about stock movements and insider trades, connect their brokerage account to get a more personalized experience, interact with analysis tools including backtesters against congressman, charts showing trends over time, and an AI assistant for insights.'
