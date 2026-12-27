@@ -6,7 +6,7 @@ import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {/* Routes live under the same base path as vite.config.js (e.g. /personalwebsite/) */}
+    {/* Routes live under the same base path as vite.config.js ('/' on lukebrogee.com) */}
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
