@@ -556,6 +556,64 @@ img {
   letter-spacing: -0.02em;
 }
 
+/* Featured project: one wide card above the project groups */
+.featured-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  margin-bottom: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  /* Matches the diagram's own background so the two halves blend */
+  background: #0f172a;
+  text-align: left;
+  color: #fff;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.featured-card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px;
+}
+
+.featured-card-cta {
+  margin-top: 24px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 188, 230, 0.35);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.featured-card:hover .featured-card-cta {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.featured-card:hover .project-card-cta-arrow {
+  transform: translateX(3px);
+}
+
+/* The ratio trims only the diagram's empty side margins */
+.featured-card-media {
+  position: relative;
+  aspect-ratio: 1300 / 675;
+  align-self: center;
+}
+
+.featured-card:hover .project-card-image {
+  transform: scale(1.03);
+}
+
 /* Certifications: compact cards, two across */
 .cert-grid {
   display: grid;
@@ -983,6 +1041,53 @@ img {
   order: 2;
 }
 
+/* A section with no media is a single column of readable width */
+.feature-row.is-text-only {
+  grid-template-columns: minmax(0, 760px);
+}
+
+.project-architecture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+/* A light tile, so logos with dark lettering stay readable */
+.feature-logo {
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+  height: 190px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.feature-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.feature-logo.is-small {
+  justify-self: start;
+  width: 140px;
+  height: 80px;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+
+.project-architecture-note {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
 .feature-media-list {
   display: flex;
   flex-direction: column;
@@ -1248,6 +1353,15 @@ video.feature-media.is-ambient {
     font-size: 1rem;
   }
 
+
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  /* Diagram on top, title underneath */
+  .featured-card-media {
+    order: -1;
+  }
 
   .card-grid,
   .cert-grid {

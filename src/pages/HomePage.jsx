@@ -10,6 +10,7 @@ import empowrImage from '../assets/project_image_empowr.png';
 import blizzardLightsImage from '../assets/project_image_blizzardlights.png';
 // JPG converted from project_image_flight_radar.HEIC (browsers other than Safari can't show HEIC).
 import flightRadarImage from '../assets/project_image_flight_radar.jpg';
+import homeServerImage from '../assets/project_image_home_server.png';
 import siemensLogo from '../assets/siemenssoftware_logo.jpg';
 import fishbowlLogo from '../assets/fishbowl-logo.jpg';
 import piKappaPhiLogo from '../assets/pikappaphi-logo.jpg';
@@ -19,6 +20,9 @@ import boxingImage from '../assets/boxing_image.png';
 import scubaImage from '../assets/scuba_image.png';
 import hikingImage from '../assets/hiking_image.png';
 import fraternityImage from '../assets/fraternity_image.png';
+
+// Shown as a wide card above the groups. It spans hardware and software, so it sits in neither.
+const featuredProject = { slug: 'at-home-server', title: 'At Home Server', image: homeServerImage };
 
 // Project images live in src/assets/ — import them above and set `image`.
 const projectGroups = [
@@ -278,6 +282,20 @@ export default function HomePage() {
 
         <section id="projects" className="section">
           <h2 className="section-heading">Projects</h2>
+          <Link to={`/projects/${featuredProject.slug}`} className="featured-card">
+            <div className="featured-card-text">
+              <p className="project-card-year">
+                {projects[featuredProject.slug].category} &middot; {projects[featuredProject.slug].year}
+              </p>
+              <h3 className="project-card-title">{featuredProject.title}</h3>
+              <span className="featured-card-cta" aria-hidden="true">
+                View project <span className="project-card-cta-arrow">→</span>
+              </span>
+            </div>
+            <div className="featured-card-media">
+              <img src={featuredProject.image} alt="" className="project-card-image" />
+            </div>
+          </Link>
           {projectGroups.map((group) => (
             <div key={group.heading} className="project-group">
               <h3 className="project-group-heading">{group.heading}</h3>

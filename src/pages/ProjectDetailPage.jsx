@@ -316,21 +316,48 @@ function FeatureDescription({ description }) {
   );
 }
 
-function KeyFeatures({ features }) {
+function KeyFeatures({ features, heading = 'Key Features' }) {
   return (
     <section className="project-section">
-      <h2 className="project-section-heading">Key Features</h2>
+      <h2 className="project-section-heading">{heading}</h2>
       <div className="feature-list">
         {features.map((feature, index) => (
-          <article key={feature.title} className={`feature-row${index % 2 === 1 ? ' is-reversed' : ''}`}>
-            <FeatureMedia media={feature.media ?? []} title={feature.title} layout={feature.mediaLayout} />
+          <article key={feature.title} className={`feature-row${index % 2 === 1 ? ' is-reversed' : ''}${feature.media || feature.logo ? '' : ' is-text-only'}`}>
+            {feature.media ? (
+              <FeatureMedia media={feature.media} title={feature.title} layout={feature.mediaLayout} />
+            ) : (
+              feature.logo && (
+                <div className="feature-logo">
+                  <img src={feature.logo.src} alt={feature.logo.alt} loading="lazy" />
+                </div>
+              )
+            )}
             <div className="feature-text">
+              {/* With media already in the other column, the logo sits small above the title */}
+              {feature.media && feature.logo && (
+                <div className="feature-logo is-small">
+                  <img src={feature.logo.src} alt={feature.logo.alt} loading="lazy" />
+                </div>
+              )}
               <h3 className="feature-title">{feature.title}</h3>
               <FeatureDescription description={feature.description} />
             </div>
           </article>
         ))}
       </div>
+    </section>
+  );
+}
+
+function Architecture({ diagram }) {
+  return (
+    <section className="project-section">
+      <h2 className="project-section-heading">Architecture</h2>
+      {/* The labels are small on narrow screens, so the diagram opens full size */}
+      <a href={diagram.src} target="_blank" rel="noreferrer">
+        <img src={diagram.src} alt={diagram.alt} className="project-architecture" />
+      </a>
+      {diagram.note && <p className="project-architecture-note">{diagram.note}</p>}
     </section>
   );
 }
@@ -404,6 +431,7 @@ export default function ProjectDetailPage() {
       <ProjectBanner project={project} />
       <main className="project-page">
         {project.overview?.some((block) => block?.length) && <ProjectOverview paragraphs={project.overview} />}
+        {project.architecture && <Architecture diagram={project.architecture} />}
         {project.website && (
           <div className="project-website">
             <a className="btn btn-primary" href={project.website} target="_blank" rel="noreferrer">
@@ -413,7 +441,7 @@ export default function ProjectDetailPage() {
         )}
         {project.liveView?.url && <LiveView live={project.liveView} />}
         {project.stack?.length > 0 && <StackDiagram stack={project.stack} />}
-        {project.features?.length > 0 && <KeyFeatures features={project.features} />}
+        {project.features?.length > 0 && <KeyFeatures features={project.features} heading={project.featuresHeading} />}
       </main>
     </>
   );

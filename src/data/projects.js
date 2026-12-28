@@ -23,7 +23,11 @@
 //   website   – optional URL; shows a "Visit …" button after the overview.
 //   liveView  – { url, title, description, note }: embeds a running app in a frame on the page,
 //               with an "offline" message if nothing answers at that address.
+//   architecture – { src, alt, note }: a full-width diagram in its own section, linked to the full-size file.
 //   features  – Array of key features, each { title, description, media: [] }.
+//               Leave `media` out for a text-only section; an empty list shows a placeholder.
+//               logo: { src, alt } shows a logo in place of media, or above the title if there is media.
+//               featuresHeading renames the section (default 'Key Features').
 //               description: one string, or a list like overview (paragraphs and nested bullet lists).
 //               media items: { type: 'image', src, alt } or { type: 'video', src, poster, aspectRatio }
 //               (aspectRatio like '9 / 16' reserves a video's frame before it loads).
@@ -40,6 +44,17 @@
 // PLACEHOLDER CONTENT: every software project below uses example text and an example
 // stack. Replace it with the real description, stack, images and features.
 
+import homeServerBanner from '../assets/HomeServer-Banner.png';
+import homeServerArchitecture from '../assets/home-server-architecture.svg';
+// JPG converted from server-picture.HEIC, resized and saved without photo metadata
+import serverPhoto from '../assets/server-picture-web.jpg';
+import dockerLogo from '../assets/docker-logo.webp';
+import hyperVLogo from '../assets/hyperv-logo.png';
+import piHoleLogo from '../assets/pi-hole-logo.webp';
+import postgresLogo from '../assets/postgresql-logo.png';
+import rookieLogo from '../assets/rookie-logo.svg';
+import sambaLogo from '../assets/samba-logo.webp';
+import tailscaleLogo from '../assets/tailscale-logo.png';
 import openPortfolioBanner from '../assets/open-portfolio-banner.png';
 import moneyLensBanner from '../assets/MoneyLens-Banner.png';
 import moneyLensFeature1 from '../assets/moneylens-key-feature-1.png';
@@ -282,6 +297,56 @@ const dmxFeatures = [
   },
 ];
 
+// DRAFT: check each section against what is actually set up.
+const homeServerSections = [
+  {
+    title: 'Hardware & OS',
+    logo: { src: hyperVLogo, alt: 'Microsoft Hyper-V' },
+    description: [
+      'The server runs on my Windows desktop using Hyper-V to host an Ubuntu server virtual machine. Once the server moves to the desktop permanently, it will run on these specs:',
+      ['Intel i7-9700K', '16 GB DDR4 RAM', 'RX 7700 XT 12 GB VRAM GPU'],
+    ],
+    media: [{ type: 'image', src: serverPhoto, alt: 'The desktop that runs the server, next to its monitor and keyboard', uncropped: true }],
+  },
+  {
+    title: 'Docker',
+    description: 'Docker manages all server services as containers. Each service runs independently, making it easier to update and maintain without affecting others.',
+    logo: { src: dockerLogo, alt: 'Docker' },
+  },
+  {
+    title: 'Network Security & Firewall',
+    logo: { src: tailscaleLogo, alt: 'Tailscale' },
+    description: 'The server is blocked from incoming traffic by default. Only Rookie chat room & voice assistant, Pi-Hole, website service, and ADS-B receiver are accessible. Tailscale lets me reach the Rookie chat room privately outside of my home network.',
+  },
+  {
+    title: 'Pi-hole',
+    logo: { src: piHoleLogo, alt: 'Pi-hole' },
+    description: 'Pi-hole is the DNS server for the devices on my network, blocking ads and trackers before they load.',
+  },
+  {
+    title: 'Rookie: Local AI Agent',
+    logo: { src: rookieLogo, alt: 'Rookie' },
+    description: [
+      'Rookie is my custom made AI agent using Ollama as a local LLM. Rookie has an MCP wrapper around PostgreSQL and Samba for data management and file access and has a seperate service for managing voice assistants to a microphone and speaker.',
+      'Rookie is built around privacy and security. All data stays on the server, private chats can be enabled to remove context from web search api calls, allows broad memory to retain context across sessions, and the ability to update the model locally without sending data to external servers.',
+    ],
+  },
+  {
+    title: 'PostgreSQL',
+    logo: { src: postgresLogo, alt: 'PostgreSQL' },
+    description: 'PostgreSQL is the database behind the server. For now, its only purpose is to store data for Rookie. In the future, I plan to move away from Microsoft Azure SQLs and rely solely on PostgreSQL for all data storage.',
+  },
+  {
+    title: 'File Storage & Search',
+    logo: { src: sambaLogo, alt: 'Samba' },
+    description: 'All of my files and pictures are stored on the server, shared over my network with Samba, with a search system to find them. In the future, I plan to migrate to Nextcloud to upload files from my phone and access them remotely.',
+  },
+  {
+    title: 'Self-Hosted Apps',
+    description: 'The server also runs my own projects, including this website and the ADS-B flight receiver. I plan to move all of my personal projects from Microsoft Azure to the server.',
+  },
+];
+
 export const projects = {
   'open-portfolio': {
     title: 'OpenPortfolio',
@@ -327,6 +392,19 @@ export const projects = {
     ],
     stack: empowrStack,
     features: empowrFeatures,
+  },
+
+  'at-home-server': {
+    title: 'At Home Server',
+    category: 'Hardware + Software',
+    year: 2026,
+    banner: { logo: null, background: homeServerBanner, position: 'center' },
+    overview: [
+      'Instead of relying on cloud services for my data and applications I decided to build an at home server ran in a virtual machine on my desktop (soon to be moved to a dedicated server). This server will host my personal services (this website and the ADS-B flight radar display), store all of my files, run an ad blocker on my network, keep a local database, and run a custom made LLM, called Rookie, to run a chat room, voice assistant, and an MCP (Model Context Protocol) over my file storage and database.',
+    ],
+    architecture: { src: homeServerArchitecture, alt: 'Architecture diagram of the home server, its services and network connections', note: 'Don\u2019t worry, all IP addresses and ports in the diagram are fake for show' },
+    featuresHeading: 'Inside the Server',
+    features: homeServerSections,
   },
 
   // Hardware pages use the same sections; anything left out is simply not shown.
