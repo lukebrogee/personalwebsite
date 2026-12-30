@@ -401,7 +401,7 @@ export const projects = {
     year: 2026,
     banner: { logo: null, background: homeServerBanner, position: 'center' },
     overview: [
-      'Instead of relying on cloud services for my data and applications I decided to build an at home server ran in a virtual machine on my desktop (soon to be moved to a dedicated server). This server will host my personal services (this website and the ADS-B flight radar display), store all of my files, run an ad blocker on my network, keep a local database, and run a custom made LLM, called Rookie, to run a chat room, voice assistant, and an MCP (Model Context Protocol) over my file storage and database.',
+      'Instead of relying on cloud services for my data and applications I decided to build an at home server ran on a bare-metal machine powered by an Ubuntu operating system. This server will host my personal services (this website and the ADS-B flight radar display), store all of my files, run an ad blocker on my network, keep a local database, and run a custom made LLM, called Rookie, to run a chat room, voice assistant, and an MCP (Model Context Protocol) over my file storage and database.',
     ],
     architecture: { src: homeServerArchitecture, alt: 'Architecture diagram of the home server, its services and network connections', note: 'Don\u2019t worry, all IP addresses and ports in the diagram are fake for show' },
     featuresHeading: 'Inside the Server',
