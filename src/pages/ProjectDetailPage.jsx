@@ -316,6 +316,19 @@ function FeatureDescription({ description }) {
   );
 }
 
+// One tile per logo; `logo` is a single { src, alt } or a list of them.
+function FeatureLogos({ logo, small }) {
+  return (
+    <div className={`feature-logos${small ? ' is-small' : ''}`}>
+      {[logo].flat().map((item) => (
+        <div key={item.src} className="feature-logo">
+          <img src={item.src} alt={item.alt} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function KeyFeatures({ features, heading = 'Key Features' }) {
   return (
     <section className="project-section">
@@ -326,19 +339,11 @@ function KeyFeatures({ features, heading = 'Key Features' }) {
             {feature.media ? (
               <FeatureMedia media={feature.media} title={feature.title} layout={feature.mediaLayout} />
             ) : (
-              feature.logo && (
-                <div className="feature-logo">
-                  <img src={feature.logo.src} alt={feature.logo.alt} loading="lazy" />
-                </div>
-              )
+              feature.logo && <FeatureLogos logo={feature.logo} />
             )}
             <div className="feature-text">
               {/* With media already in the other column, the logo sits small above the title */}
-              {feature.media && feature.logo && (
-                <div className="feature-logo is-small">
-                  <img src={feature.logo.src} alt={feature.logo.alt} loading="lazy" />
-                </div>
-              )}
+              {feature.media && feature.logo && <FeatureLogos logo={feature.logo} small />}
               <h3 className="feature-title">{feature.title}</h3>
               <FeatureDescription description={feature.description} />
             </div>

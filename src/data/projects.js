@@ -26,7 +26,7 @@
 //   architecture – { src, alt, note }: a full-width diagram in its own section, linked to the full-size file.
 //   features  – Array of key features, each { title, description, media: [] }.
 //               Leave `media` out for a text-only section; an empty list shows a placeholder.
-//               logo: { src, alt } shows a logo in place of media, or above the title if there is media.
+//               logo: { src, alt }, or a list of them, shows a logo in place of media, or above the title if there is media.
 //               featuresHeading renames the section (default 'Key Features').
 //               description: one string, or a list like overview (paragraphs and nested bullet lists).
 //               media items: { type: 'image', src, alt } or { type: 'video', src, poster, aspectRatio }
@@ -49,7 +49,8 @@ import homeServerArchitecture from '../assets/home-server-architecture.svg';
 // JPG converted from server-picture.HEIC, resized and saved without photo metadata
 import serverPhoto from '../assets/server-picture-web.jpg';
 import dockerLogo from '../assets/docker-logo.webp';
-import hyperVLogo from '../assets/hyperv-logo.png';
+import linuxLogo from '../assets/linux-logo.webp';
+import ubuntuLogo from '../assets/ubuntu-logo.png';
 import piHoleLogo from '../assets/pi-hole-logo.webp';
 import postgresLogo from '../assets/postgresql-logo.png';
 import rookieLogo from '../assets/rookie-logo.svg';
@@ -301,10 +302,10 @@ const dmxFeatures = [
 const homeServerSections = [
   {
     title: 'Hardware & OS',
-    logo: { src: hyperVLogo, alt: 'Microsoft Hyper-V' },
+    logo: [{ src: ubuntuLogo, alt: 'Ubuntu' }, { src: linuxLogo, alt: 'Linux' }],
     description: [
-      'The server runs on my Windows desktop using Hyper-V to host an Ubuntu server virtual machine. Once the server moves to the desktop permanently, it will run on these specs:',
-      ['Intel i7-9700K', '16 GB DDR4 RAM', 'RX 7700 XT 12 GB VRAM GPU'],
+      'The server runs on bare-metal hardware with an Ubuntu operating system. The server runs on the following specs:',
+      ['Intel i7-9700K', '32 GB DDR4 RAM', 'Samsung 990 1 TB NVMe SSD', 'RX 7700 XT 12 GB VRAM GPU (dedicated for the LLM)', 'Geforce 1080 Ti GPU'],
     ],
     media: [{ type: 'image', src: serverPhoto, alt: 'The desktop that runs the server, next to its monitor and keyboard', uncropped: true }],
   },

@@ -1054,11 +1054,21 @@ img {
   border: 1px solid var(--border);
 }
 
-/* A light tile, so logos with dark lettering stay readable */
+/* Light tiles, so logos with dark lettering stay readable */
+.feature-logos {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.feature-logos.is-small {
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
 .feature-logo {
-  justify-self: center;
-  width: 100%;
-  max-width: 340px;
+  flex: 0 1 340px;
+  min-width: 0;
   height: 190px;
   padding: 24px;
   border-radius: 16px;
@@ -1072,12 +1082,10 @@ img {
   object-fit: contain;
 }
 
-.feature-logo.is-small {
-  justify-self: start;
-  width: 140px;
+.feature-logos.is-small .feature-logo {
+  flex-basis: 140px;
   height: 80px;
   padding: 10px;
-  margin-bottom: 16px;
   border-radius: 12px;
 }
 
